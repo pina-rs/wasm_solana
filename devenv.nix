@@ -327,6 +327,23 @@ in
         # bip32 -> txtx-addon-kit -> surfpool-core -> surfpool-sdk behind
         # the optional `surfpool` feature of the published test_utils_solana
         # crate. Revisit when either path moves to k256 0.14+.
+        # RUSTSEC-2026-0592: url 1.7.2 (`Url::origin()` stack overflow on
+        # nested `blob:` URLs). It arrives solely via
+        # `jsonrpc-client-transports 18.0.0` -> `jsonrpc-core-client 18.0.0`
+        # -> `solana-rpc 4.2.2` / `surfpool-core 1.6.0` inside
+        # `test_utils_solana` (never in published client crates, while the
+        # workspace carries patched `url 2.5.9`). Revisit once Agave and
+        # Surfpool drop `jsonrpc-client-transports 18.x`.
+        # RUSTSEC-2026-0620: curve25519-dalek 3.2.0 and 4.1.3 scalar
+        # multiplication bug in the x86_64 AVX-512 backend (patched >= 5.1.0).
+        # `3.2.0` (test-harness-only via `ed25519-dalek 1.0.1` ->
+        # `agave-precompiles 4.2.2`) builds with `[alloc,std,u64_backend]`,
+        # without nightly-only `simd_backend`. `4.1.3` (via `ed25519-dalek
+        # 2.2.0` / `solana-signature` / `solana-zk-sdk`) enables AVX-512 only
+        # under nightly `rustc` on x86_64 AVX-512 CPUs; `rust-toolchain.toml`
+        # pins stable `1.98.1` (matching RustSec's stable-compiler workaround)
+        # and `wasm32` targets are unaffected. Revisit once upstream
+        # `ed25519-dalek` / Solana SDK migrate to `curve25519-dalek >= 5.1.0`.
         cargo-audit audit \
           --ignore RUSTSEC-2026-0387 \
           --db "$DEVENV_ROOT/target/advisory-db-audit" \
@@ -351,6 +368,8 @@ in
           --ignore RUSTSEC-2026-0186 \
           --ignore RUSTSEC-2026-0381 \
           --ignore RUSTSEC-2026-0382 \
+          --ignore RUSTSEC-2026-0592 \
+          --ignore RUSTSEC-2026-0620 \
                   --file "$DEVENV_ROOT/Cargo.lock"
       '';
       description = "Run RustSec advisory audit for Cargo.lock (ignores validator-stack advisories).";
