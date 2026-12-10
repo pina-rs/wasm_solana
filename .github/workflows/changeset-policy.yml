@@ -84,7 +84,7 @@ jobs:
       # also compares each attached changeset bump with the classified change
       # type, so a changeset that understates a high-confidence break fails.
       - name: enforce changeset policy
-        uses: monochange/actions/changeset-policy@ccd95cf2e01389dfd19a8d59c8c09edaaf0cc5ef # v0.12.3
+        uses: monochange/actions/changeset-policy@447e7c81cc9c86724eebc9f4cee128f0b66ccda7 # v0.12.4
         with:
           setup-monochange: false
           github-token: ${{ secrets.GITHUB_TOKEN }}
