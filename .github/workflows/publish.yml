@@ -98,6 +98,6 @@ jobs:
         shell: devenv shell -- bash -e {0}
 
       - name: publish draft releases
-        uses: monochange/actions/publish-draft-releases@ccd95cf2e01389dfd19a8d59c8c09edaaf0cc5ef # v0.12.3
+        uses: monochange/actions/publish-draft-releases@447e7c81cc9c86724eebc9f4cee128f0b66ccda7 # v0.12.4
         with:
           release-tag: ${{ env.RELEASE_TAG }}
