@@ -15,6 +15,12 @@ inputs:
     url: github:NixOS/nixpkgs/a8d610af3f1a5fb71e23e08434d8d61a466fc942
   ifiokjr-nixpkgs:
     url: github:ifiokjr/nixpkgs
+  # Tooling-only view of the same package set, pinned to the merge commit that
+  # carries monochange 0.26.0 and mdt 0.9.10. Keeping it separate lets the tools
+  # advance without moving custom.agave off the 4.4 track the validator harness
+  # is tested against.
+  ifiokjr-nixpkgs-tools:
+    url: github:ifiokjr/nixpkgs/9f72df62aa05078267c9646e344ff364555e2b7f
   # cargo-audit in the pinned nixpkgs cannot parse CVSS 4.0 entries from the
   # RustSec advisory database; source it from current nixpkgs instead. It is a
   # self-contained nix binary, so the runner glibc does not matter.

@@ -9,6 +9,7 @@
 let
   llvm = pkgs.llvmPackages_19;
   custom = inputs.ifiokjr-nixpkgs.packages.${pkgs.stdenv.hostPlatform.system};
+  customTools = inputs.ifiokjr-nixpkgs-tools.packages.${pkgs.stdenv.hostPlatform.system};
 in
 
 {
@@ -24,8 +25,8 @@ in
       cmake
       curl
       custom.agave
-      custom.mdt
-      custom.monochange
+      customTools.mdt
+      customTools.monochange
       dprint
       gcc
       git
