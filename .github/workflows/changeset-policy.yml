@@ -101,7 +101,7 @@ jobs:
       # for this condition and arrives in a later monochange release.
       - name: classify changes
         if: ${{ !contains(github.event.pull_request.labels.*.name, 'release') }}
-        uses: monochange/actions/change-classification@9a38cba7f11b10c228efce7d3a4015a92c922455 # v0.12.6
+        uses: monochange/actions/change-classification@88984d2b60684cc9f743bedf18d3a92c71e08ad5 # v0.12.7
         with:
           setup-monochange: false
           github-token: ${{ secrets.GITHUB_TOKEN }}
