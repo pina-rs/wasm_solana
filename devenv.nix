@@ -10,6 +10,7 @@ let
   llvm = pkgs.llvmPackages_19;
   custom = inputs.ifiokjr-nixpkgs.packages.${pkgs.stdenv.hostPlatform.system};
   customTools = inputs.ifiokjr-nixpkgs-tools.packages.${pkgs.stdenv.hostPlatform.system};
+  customMonochange = inputs.ifiokjr-nixpkgs-monochange.packages.${pkgs.stdenv.hostPlatform.system};
 in
 
 {
@@ -26,7 +27,7 @@ in
       curl
       custom.agave
       customTools.mdt
-      customTools.monochange
+      customMonochange.monochange
       dprint
       gcc
       git
