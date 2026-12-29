@@ -84,7 +84,7 @@ jobs:
       # also compares each attached changeset bump with the classified change
       # type, so a changeset that understates a high-confidence break fails.
       - name: enforce changeset policy
-        uses: monochange/actions/changeset-policy@9a38cba7f11b10c228efce7d3a4015a92c922455 # v0.12.6
+        uses: monochange/actions/changeset-policy@2f87f22e513c4f1012ebeccf9f3e7f7121ed1336 # v0.13.0
         with:
           setup-monochange: false
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -101,7 +101,7 @@ jobs:
       # for this condition and arrives in a later monochange release.
       - name: classify changes
         if: ${{ !contains(github.event.pull_request.labels.*.name, 'release') }}
-        uses: monochange/actions/change-classification@9a38cba7f11b10c228efce7d3a4015a92c922455 # v0.12.6
+        uses: monochange/actions/change-classification@2f87f22e513c4f1012ebeccf9f3e7f7121ed1336 # v0.13.0
         with:
           setup-monochange: false
           github-token: ${{ secrets.GITHUB_TOKEN }}
